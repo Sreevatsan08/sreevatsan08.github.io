@@ -1,310 +1,153 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sreevatsan V | DevOps Engineer</title>
-<meta name="description" content="Sreevatsan V, B.Tech CSBS graduate and DevOps engineer based in Bengaluru. Jenkins CI/CD, Linux servers, mobile app releases, and a patent-filed emergency ambulance app.">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,800;1,9..144,600&family=Outfit:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<style>
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-:root{--gold:#D4A94E;--gold2:#F0D080;--ink:#0C0D12;--ink2:#14151C;--line:rgba(212,169,78,.18);--text:#EFE9DC;--muted:rgba(239,233,220,.62);--ok:#3DD6B0}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
-body{background:var(--ink);color:var(--text);font:300 16px/1.75 'Outfit',sans-serif;overflow-x:hidden}
-a{color:inherit}
-:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
-#progress{position:fixed;top:0;left:0;height:2px;width:0;background:linear-gradient(90deg,var(--gold),var(--ok));z-index:200}
-nav{position:sticky;top:0;z-index:100;background:rgba(12,13,18,.92);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
-.wrap{max-width:1040px;margin:0 auto;padding:0 1.5rem}
-.nav{display:flex;justify-content:space-between;align-items:center;height:64px}
-.logo{font:800 22px 'Fraunces',serif;color:var(--gold);text-decoration:none;font-style:italic}
-.links{display:flex;gap:1.6rem;list-style:none;align-items:center}
-.links a{color:var(--muted);text-decoration:none;font-size:14px;font-weight:500;transition:color .2s}
-.links a:hover{color:var(--gold)}
-.links .hire{border:1px solid var(--gold);color:var(--gold);padding:6px 16px;border-radius:999px}
-.links .hire:hover{background:var(--gold);color:var(--ink)}
-section{padding:5.5rem 0}
-h2{font:800 clamp(2rem,4.5vw,3rem)/1.1 'Fraunces',serif;letter-spacing:-.02em;margin-bottom:.6rem}
-.lede{color:var(--muted);max-width:56ch;margin-bottom:2.5rem}
-.hero{padding:5rem 0 4rem;position:relative}
-.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(600px 300px at var(--mx,70%) var(--my,20%),rgba(212,169,78,.10),transparent 70%);pointer-events:none}
-.hero-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:3rem;align-items:center;position:relative}
-.hello{font:500 13px 'JetBrains Mono',monospace;color:var(--ok);margin-bottom:1rem}
-.name{font:800 clamp(3.2rem,8vw,6rem)/.95 'Fraunces',serif;letter-spacing:-.035em}
-.role{font:600 italic clamp(1.3rem,3vw,2rem)/1.3 'Fraunces',serif;color:var(--gold);margin:.8rem 0 1.4rem;min-height:2.7em}
-.role .caret{display:inline-block;width:2px;height:1em;background:var(--gold);margin-left:3px;vertical-align:-.12em;animation:blink 1s steps(1) infinite}
-@keyframes blink{50%{opacity:0}}
-.bio{max-width:52ch;color:var(--muted);margin-bottom:2rem}
-.bio b{color:var(--text);font-weight:500}
-.btns{display:flex;gap:12px;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 24px;border-radius:999px;font-size:14px;font-weight:600;text-decoration:none;transition:transform .2s,background .2s}
-.btn.gold{background:var(--gold);color:var(--ink)}.btn.gold:hover{background:var(--gold2);transform:translateY(-2px)}
-.btn.line{border:1px solid var(--line);background:var(--ink2)}.btn.line:hover{border-color:var(--gold);color:var(--gold)}
-.pipe{background:var(--ink2);border:1px solid var(--line);border-radius:10px;font-family:'JetBrains Mono',monospace;overflow:hidden}
-.pipe-head{display:flex;justify-content:space-between;padding:.8rem 1.1rem;border-bottom:1px solid var(--line);font-size:12px;color:var(--muted)}
-.pipe-head b{color:var(--ok);font-weight:500}
-.stage{display:grid;grid-template-columns:22px 1fr;gap:10px;padding:.85rem 1.1rem;border-bottom:1px solid rgba(212,169,78,.08);opacity:.25;transition:opacity .5s}
-.stage.on{opacity:1}
-.stage:last-child{border-bottom:0}
-.dot{width:16px;height:16px;border-radius:50%;border:2px solid var(--muted);margin-top:4px;position:relative}
-.stage.on .dot{border-color:var(--ok);background:var(--ok)}
-.stage.on .dot::after{content:'';position:absolute;left:3px;top:0;width:4px;height:8px;border:solid var(--ink);border-width:0 2px 2px 0;transform:rotate(45deg)}
-.stage.live.on .dot{background:transparent;border-color:var(--gold);animation:pulse 1.6s infinite}
-.stage.live.on .dot::after{display:none}
-@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(212,169,78,.5)}100%{box-shadow:0 0 0 10px rgba(212,169,78,0)}}
-.stage h4{font-size:13px;font-weight:500;color:var(--text)}
-.stage p{font:300 12px/1.5 'Outfit',sans-serif;color:var(--muted)}
-.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-bottom:3.5rem}
-.fact{background:var(--ink);padding:1.6rem 1rem;text-align:center}
-.fact b{display:block;font:800 2.4rem/1 'Fraunces',serif;color:var(--gold)}
-.fact span{font-size:13px;color:var(--muted)}
-.about{display:grid;grid-template-columns:3fr 2fr;gap:3rem}
-.about p{color:var(--muted);margin-bottom:1.1rem}.about p b{color:var(--text);font-weight:500}
-.card{background:var(--ink2);border:1px solid var(--line);border-radius:10px}
-.contact-list{display:flex;flex-direction:column;gap:10px}
-.cl{display:flex;gap:12px;align-items:center;padding:.9rem 1.1rem;text-decoration:none;transition:border-color .2s,transform .2s}
-.cl:hover{border-color:var(--gold);transform:translateX(4px)}
-.cl small{display:block;font-size:12px;color:var(--muted);line-height:1.3}
-.cl span{font-size:14px;font-weight:500}
-.cl i{font-style:normal;width:32px;height:32px;border-radius:8px;background:rgba(212,169,78,.12);display:grid;place-items:center;font-size:14px;flex-shrink:0}
-.featured{display:grid;grid-template-columns:1.2fr 1fr;margin-bottom:14px;border-color:rgba(212,169,78,.4);background:linear-gradient(135deg,rgba(212,169,78,.08),var(--ink2) 55%)}
-.featured .pad{padding:2rem}
-.badge{display:inline-block;font:500 12px 'JetBrains Mono',monospace;color:var(--ink);background:var(--gold);padding:3px 12px;border-radius:999px;margin-bottom:1rem}
-.proj-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.proj{padding:1.6rem;display:flex;flex-direction:column;transition:border-color .2s,transform .2s}
-.proj:hover{border-color:var(--gold);transform:translateY(-4px)}
-h3{font:800 1.35rem/1.25 'Fraunces',serif;margin-bottom:.3rem}
-.sub{font-size:13px;color:var(--gold);margin-bottom:.9rem}
-.desc{font-size:14px;color:var(--muted);margin-bottom:1.2rem;flex:1}.desc b{color:var(--text);font-weight:500}
-.tags{display:flex;flex-wrap:wrap;gap:6px}
-.tag{font:400 11px 'JetBrains Mono',monospace;padding:3px 10px;border-radius:999px;border:1px solid var(--line);color:var(--gold)}
-.gh{display:inline-block;margin-top:1rem;font-size:13px;font-weight:500;color:var(--gold);text-decoration:none}.gh:hover{text-decoration:underline}
-.arch{padding:2rem;display:flex;flex-direction:column;justify-content:center;gap:10px;border-left:1px solid var(--line);font:400 12px 'JetBrains Mono',monospace;color:var(--muted)}
-.arch div{border:1px dashed var(--line);border-radius:8px;padding:.7rem 1rem}
-.arch div b{color:var(--ok);font-weight:500}
-.tl{position:relative;padding-left:2rem;border-left:2px solid var(--line);display:flex;flex-direction:column;gap:2rem}
-.job{position:relative;padding:1.8rem}
-.job::before{content:'';position:absolute;left:calc(-2rem - 7px);top:2rem;width:12px;height:12px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px var(--ink)}
-.job.now::before{background:var(--ok)}
-.job-top{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem;margin-bottom:1rem}
-.job-top small{font:400 12px 'JetBrains Mono',monospace;color:var(--gold)}
-.job ul{list-style:none;display:flex;flex-direction:column;gap:9px}
-.job li{font-size:14.5px;color:var(--muted);padding-left:1.4rem;position:relative}
-.job li::before{content:'▸';position:absolute;left:0;color:var(--gold)}
-.job li b{color:var(--text);font-weight:500}
-.skills{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.sk{padding:1.5rem}
-.sk h4{font:800 1.05rem 'Fraunces',serif;margin-bottom:1rem}
-.chips{display:flex;flex-wrap:wrap;gap:7px}
-.chip{font-size:13px;padding:4px 12px;border-radius:6px;border:1px solid var(--line);background:rgba(212,169,78,.05);color:var(--muted)}
-.chip.pro{color:var(--text);border-color:rgba(212,169,78,.45)}
-.key{font-size:13px;color:var(--muted);margin-top:1.2rem}.key .chip{font-size:12px;padding:1px 9px}
-.edu{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.edu .card{padding:1.8rem}
-.edu small{font:400 12px 'JetBrains Mono',monospace;color:var(--gold)}
-.edu p{font-size:14px;color:var(--muted)}
-.hl{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-.hl .card{padding:1.5rem}
-.hl .ico{display:grid;place-items:center;width:48px;height:48px;font-size:26px;line-height:1;border-radius:12px;background:rgba(212,169,78,.12);border:1px solid var(--line)}
-.hl b{display:block;font:800 1rem 'Fraunces',serif;margin:.4rem 0 .3rem}
-.hl p{font-size:13px;color:var(--muted);line-height:1.6}
-.cta{padding:3rem;display:grid;grid-template-columns:1.1fr 1fr;gap:3rem;border-color:rgba(212,169,78,.4)}
-footer{border-top:1px solid var(--line);padding:1.6rem 0;font-size:13px;color:var(--muted)}
-.foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
-.reveal{opacity:0;transform:translateY(16px);transition:opacity .6s,transform .6s}.reveal.in{opacity:1;transform:none}
-@media(max-width:860px){.hero-grid,.about,.featured,.cta{grid-template-columns:1fr}.proj-grid,.skills,.hl{grid-template-columns:1fr 1fr}.facts{grid-template-columns:repeat(2,1fr)}.arch{border-left:0;border-top:1px solid var(--line)}.links li:not(:last-child){display:none}.cta{padding:2rem 1.5rem}}
-@media(max-width:560px){.proj-grid,.skills,.hl,.edu{grid-template-columns:1fr}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}.stage{opacity:1}}
-</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sreevatsan V – DevOps &amp; Cloud Engineer | CI/CD, AWS, Jenkins, Kubernetes</title>
+<meta name="description" content="Sreevatsan V is a DevOps and Cloud Engineer in Bengaluru specialising in CI/CD automation, Jenkins, Docker, Kubernetes, AWS and Linux server management.">
+<meta name="theme-color" content="#050505">
+<meta property="og:title" content="Sreevatsan V – DevOps &amp; Cloud Engineer">
+<meta property="og:description" content="Automating deployments. Managing infrastructure. Building reliable systems.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Sreevatsan V","jobTitle":"DevOps Engineer","email":"mailto:Sreevatsan943@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Bengaluru","addressCountry":"IN"},"alumniOf":"Sri Sairam Engineering College","sameAs":["https://github.com/Sreevatsan08","https://linkedin.com/in/sreevatsan8"]}</script>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div id="progress"></div>
-<nav><div class="wrap nav">
-  <a href="#" class="logo">SV</a>
-  <ul class="links">
-    <li><a href="#projects">Projects</a></li><li><a href="#experience">Experience</a></li><li><a href="#skills">Skills</a></li>
-    <li><a href="https://github.com/Sreevatsan08" target="_blank" rel="noopener">GitHub</a></li>
-    <li><a href="#contact" class="hire">Hire me</a></li>
-  </ul>
-</div></nav>
+<nav class="nav" aria-label="Primary">
+  <div class="wrap">
+    <a class="brand" href="#top">Sreevatsan V<i></i></a>
+    <button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="links">Menu</button>
+    <ul id="links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
 
-<header class="hero"><div class="wrap hero-grid">
-  <div>
-    <p class="hello">$ whoami &nbsp;// Bengaluru, India</p>
-    <h1 class="name">Sreevatsan V</h1>
-    <p class="role"><span id="typed">DevOps Engineer</span><span class="caret"></span></p>
-    <p class="bio"><b>B.Tech CSBS graduate</b> who has already shipped apps to the Play Store and App Store, built Jenkins pipelines that testers rely on, and kept live servers and HTTPS sites healthy during a paid internship. I also hold a <b>patent filing</b> for ResQube, an emergency ambulance booking app I built.</p>
-    <div class="btns">
-      <a href="#contact" class="btn gold">Let's talk</a>
-      <a href="#projects" class="btn line">See my work</a>
-      <a href="https://www.linkedin.com/in/sreevatsan8/" target="_blank" rel="noopener" class="btn line">LinkedIn</a>
-    </div>
-  </div>
-  <div class="pipe" aria-label="Career pipeline summary">
-    <div class="pipe-head"><span>pipeline: sreevatsan/career</span><b id="status">running</b></div>
-    <div class="stage"><span class="dot"></span><div><h4>Education</h4><p>B.Tech CSBS, Sri Sairam Engineering College, CGPA 8+</p></div></div>
-    <div class="stage"><span class="dot"></span><div><h4>Internships</h4><p>3 completed, including a paid DevOps-heavy role</p></div></div>
-    <div class="stage"><span class="dot"></span><div><h4>Projects</h4><p>CI/CD pipeline with Trivy scans, ResQube, VanaKriti, MariaDB replication lab</p></div></div>
-    <div class="stage"><span class="dot"></span><div><h4>Patent</h4><p>Filed for ResQube</p></div></div>
-    <div class="stage live"><span class="dot"></span><div><h4>Deploy: your team</h4><p>Open to DevOps and software roles</p></div></div>
-  </div>
-</div></header>
-
-<section id="about"><div class="wrap">
-  <div class="facts reveal">
-    <div class="fact"><b>3</b><span>Internships</span></div>
-    <div class="fact"><b>4</b><span>Projects built</span></div>
-    <div class="fact"><b>1</b><span>Patent filed</span></div>
-    <div class="fact"><b>8+</b><span>CGPA</span></div>
-  </div>
-  <div class="about reveal">
+<header class="hero" id="top">
+  <div class="wrap">
     <div>
-      <h2>I like the part after "it works on my machine".</h2>
-      <p>Most of my learning has been in the space between writing code and getting it in front of people: pipelines, servers, certificates, store releases. At <b>Data for Decision Technology</b> I handled that for real apps and real testers.</p>
-      <p>Before that, I did web development at <b>Oasis Infobyte</b> and an AI/ML training programme at <b>BigSiBucks</b>, so I can follow a problem from the front end down to the server it runs on.</p>
-      <p>I'm looking for a full-time role in <b>DevOps</b>, with software development also a good fit.</p>
+      <p class="kicker">~/sreevatsan $ whoami</p>
+      <h1>SREEVATSAN V</h1>
+      <p class="role">DevOps Engineer | Cloud Infrastructure | CI/CD Automation</p>
+      <p class="tag">“Automating deployments. Managing infrastructure. Building reliable systems.”</p>
+      <p class="intro">I’m a DevOps and Cloud Engineer based in Bengaluru. I turn manual releases into automated pipelines, deploy and monitor applications on cloud servers, and keep them secure and available.</p>
+      <div class="cta">
+        <a class="btn pri" href="#projects">View Projects</a>
+        <a class="btn" href="Sreevatsan_Resume.pdf" download>Download Resume</a>
+      </div>
+      <div class="soc">
+        <a href="https://github.com/Sreevatsan08" rel="noopener" target="_blank">GitHub</a>
+        <a href="https://linkedin.com/in/sreevatsan8" rel="noopener" target="_blank">LinkedIn</a>
+      </div>
     </div>
-    <div class="contact-list">
-      <a class="card cl" href="mailto:Sreevatsan943@gmail.com"><i>✉</i><div><small>Email</small><span>Sreevatsan943@gmail.com</span></div></a>
-      <a class="card cl" href="tel:+917204695201"><i>☎</i><div><small>Phone</small><span>+91 72046 95201</span></div></a>
-      <a class="card cl" href="https://github.com/Sreevatsan08" target="_blank" rel="noopener"><i>⌥</i><div><small>GitHub</small><span>github.com/Sreevatsan08</span></div></a>
-      <div class="card cl"><i>⌖</i><div><small>Based in</small><span>Bengaluru, Karnataka</span></div></div>
+    <div class="term" role="img" aria-label="Terminal showing a CI/CD pipeline running from git push to Kubernetes deployment">
+      <div class="bar"><i></i><i></i><i></i><span>pipeline — bash</span></div>
+      <pre id="tm" aria-hidden="true"></pre>
     </div>
   </div>
-</div></section>
+</header>
 
-<section id="projects"><div class="wrap">
-  <h2 class="reveal">Things I've built</h2>
-  <p class="lede reveal">A patented app, a delivery pipeline, a booking platform and a database lab.</p>
-
-  <article class="card featured reveal">
-    <div class="pad">
-      <span class="badge">Patent filed</span>
-      <h3>ResQube</h3>
-      <p class="sub">Emergency ambulance booking, cross-platform</p>
-      <p class="desc">Connects patients and ambulance drivers in real time. A <b>location API</b> tracks both sides live, and <b>shortest-path analysis</b> dispatches the nearest available driver to cut response time. Data lives in <b>Supabase</b> and is queried with <b>SQL</b>.</p>
-      <div class="tags"><span class="tag">Supabase</span><span class="tag">SQL</span><span class="tag">Location API</span><span class="tag">Shortest path</span><span class="tag">Cross-platform</span></div>
-    </div>
-    <div class="arch" aria-hidden="true">
-      <div>patient requests ride</div><div>location API → live coordinates</div><div>shortest-path match → <b>nearest driver</b></div><div>driver dispatched</div>
-    </div>
-  </article>
-
-  <div class="proj-grid">
-    <article class="card proj reveal">
-      <h3>CI/CD Pipeline</h3><p class="sub">Jenkins, Groovy, Trivy</p>
-      <p class="desc">A Groovy-based Jenkins pipeline that builds, scans and delivers a card application from a GitHub repo. <b>Trivy</b> produces a vulnerability report, and the pipeline emails the team on success or failure. The pipeline ran on an <b>AWS EC2 instance</b>, with logs and metrics monitored in <b>CloudWatch</b>. Also explored Docker and Kubernetes.</p>
-      <div class="tags"><span class="tag">Jenkins</span><span class="tag">Trivy</span><span class="tag">AWS EC2</span><span class="tag">CloudWatch</span><span class="tag">Docker</span></div>
-      <a class="gh" href="https://github.com/Sreevatsan08/Boardgame" target="_blank" rel="noopener">View on GitHub ↗</a>
-    </article>
-    <article class="card proj reveal">
-      <h3>VanaKriti</h3><p class="sub">Luxury villa and travel booking, built as a vibe coder</p>
-      <p class="desc">A booking platform for luxury villas and travel experiences, covering everything from browsing to reservation. I built it as a <b>vibe coder</b>, directing AI tools to turn the idea into a working product.</p>
-      <div class="tags"><span class="tag">Villas</span><span class="tag">Booking</span><span class="tag">Travel</span><span class="tag">Vibe coded</span></div>
-      <a class="gh" href="https://github.com/Sreevatsan08/VanaKriti/tree/main/Project%20VanaKriti" target="_blank" rel="noopener">View on GitHub ↗</a>
-    </article>
-    <article class="card proj reveal">
-      <h3>MariaDB replication lab</h3><p class="sub">Primary and replica servers</p>
-      <p class="desc">Hands-on database administration: set up <b>primary-replica replication</b> on VirtualBox VMs and Ubuntu servers, and worked through triggers and admin cheat sheets.</p>
-      <div class="tags"><span class="tag">MariaDB</span><span class="tag">Ubuntu</span><span class="tag">VirtualBox</span></div>
-    </article>
-  </div>
-</div></section>
-
-<section id="experience"><div class="wrap">
-  <h2 class="reveal">Where I've worked</h2>
-  <p class="lede reveal">Newest first.</p>
-  <div class="tl">
-    <article class="card job now reveal">
-      <div class="job-top"><div><h3>DevOps Intern</h3><span class="sub">Data for Decision Technology Pvt Ltd</span></div><small>3 months, paid</small></div>
-      <ul>
-        <li>Released mobile apps to the <b>Play Store and App Store</b>, including AAB deployment, Apple distributor certificates and TestFlight setup.</li>
-        <li>Built <b>Jenkins pipelines</b> that generate APKs for testers across dev, staging and demo environments. Production stayed a deliberate manual step.</li>
-        <li>Deployed code to servers, then <b>monitored and maintained</b> servers and websites.</li>
-        <li>Renewed <b>SSL certificates</b> for HTTPS sites before they expired.</li>
-        <li>Tracked down and fixed multiple release problems across APK generation, AAB uploads and bugs, and demoed Docker containerisation of servers.</li>
-      </ul>
-    </article>
-    <article class="card job reveal">
-      <div class="job-top"><div><h3>Web Development Intern</h3><span class="sub">Oasis Infobyte, Remote, task-based internship</span></div><small>Jan to Feb 2026</small></div>
-      <ul>
-        <li>Completed task-based web development assignments, building responsive pages in HTML, CSS and JavaScript.</li>
-        <li>Met the task deadlines and earned an <b>appreciation certificate</b> for quality.</li>
-      </ul>
-    </article>
-    <article class="card job reveal">
-      <div class="job-top"><div><h3>AI/ML Implant Trainee</h3><span class="sub">BigSiBucks Pvt Ltd, Chennai</span></div><small>Jun to Jul 2024</small></div>
-      <ul>
-        <li>Learned Python and core ML basics, including linear regression, MNIST and sentiment analysis.</li>
-      </ul>
-    </article>
-  </div>
-</div></section>
-
-<section id="skills"><div class="wrap">
-  <h2 class="reveal">Toolkit</h2>
-  <p class="lede reveal">Highlighted skills are ones I've used on the job or in a finished project.</p>
-  <div class="skills">
-    <div class="card sk reveal"><h4>CI/CD and delivery</h4><div class="chips"><span class="chip pro">Jenkins</span><span class="chip pro">Groovy pipelines</span><span class="chip pro">Git and GitHub</span><span class="chip pro">Trivy scanning</span><span class="chip">Email notifications</span></div></div>
-    <div class="card sk reveal"><h4>Servers and operations</h4><div class="chips"><span class="chip pro">Linux</span><span class="chip pro">Server monitoring</span><span class="chip pro">SSL/HTTPS renewals</span><span class="chip pro">Code deployment</span><span class="chip">AWS CloudWatch</span></div></div>
-    <div class="card sk reveal"><h4>Containers and cloud</h4><div class="chips"><span class="chip">Docker</span><span class="chip">Kubernetes</span><span class="chip">Cloud fundamentals</span></div></div>
-    <div class="card sk reveal"><h4>Mobile releases</h4><div class="chips"><span class="chip pro">Play Store</span><span class="chip pro">App Store</span><span class="chip pro">APK and AAB builds</span><span class="chip pro">TestFlight</span></div></div>
-    <div class="card sk reveal"><h4>Databases</h4><div class="chips"><span class="chip pro">SQL</span><span class="chip pro">MariaDB replication</span></div></div>
-    <div class="card sk reveal"><h4>Code and web</h4><div class="chips"><span class="chip pro">Python</span><span class="chip pro">HTML, CSS, JavaScript</span><span class="chip">ML with Python</span><span class="chip">C++ basics</span></div></div>
-  </div>
-  <p class="key reveal"><span class="chip pro">Outlined</span> used in an internship or shipped project &nbsp; <span class="chip">Plain</span> learned through study or labs</p>
-</div></section>
-
-<section id="education"><div class="wrap">
-  <h2 class="reveal">Education and recognition</h2>
-  <div class="edu reveal" style="margin-bottom:14px">
-    <div class="card"><small>2022 to 2026</small><h3>B.Tech, Computer Science and Business Systems</h3><p>Sri Sairam Engineering College, Chennai. CGPA 8+.</p></div>
-    <div class="card"><small>2020 to 2022</small><h3>Pre-University (PUC)</h3><p>Sri Chaitanya PU College.</p></div>
-  </div>
-  <div class="hl reveal">
-    <div class="card"><span class="ico">📜</span><b>Patent filed</b><p>ResQube emergency ambulance booking app.</p></div>
-    <div class="card"><span class="ico">🏆</span><b>Appreciation certificate</b><p>Oasis Infobyte, for quality and on-time delivery.</p></div>
-    <div class="card"><span class="ico">💼</span><b>Paid internship</b><p>Real releases and live servers at Data for Decision.</p></div>
-    <div class="card"><span class="ico">🚀</span><b>Builder habit</b><p>Every project here is something I deployed and ran.</p></div>
-  </div>
-</div></section>
-
-<section id="contact"><div class="wrap">
-  <div class="card cta reveal">
+<main>
+<section class="s alt" id="about">
+  <div class="wrap about">
     <div>
-      <h2>Need someone who owns the release?</h2>
-      <p class="lede" style="margin-bottom:0">I'm open to full-time DevOps and software roles. Email works best, and I reply quickly.</p>
+      <h2>About me</h2>
+      <p class="lead" style="margin-bottom:1.25rem">DevOps with a software engineer’s habits.</p>
+      <p>B.Tech Computer Science and Business Systems graduate (<strong>2026</strong>) with <strong>4 months of paid DevOps internship</strong> experience at Data for Decision Technology.</p>
+      <p>I work across the delivery lifecycle: automating builds and releases with Jenkins, deploying applications to cloud servers, managing DNS and SSL certificates, and configuring Frappe and ERPNext sites.</p>
     </div>
-    <div class="contact-list">
-      <a class="card cl" href="https://mail.google.com/mail/?view=cm&fs=1&to=Sreevatsan943@gmail.com" target="_blank" rel="noopener"><i>✉</i><div><small>Email</small><span>Sreevatsan943@gmail.com</span></div></a>
-      <a class="card cl" href="tel:+917204695201"><i>☎</i><div><small>Phone</small><span>+91 72046 95201</span></div></a>
-      <a class="card cl" href="https://www.linkedin.com/in/sreevatsan8/" target="_blank" rel="noopener"><i>in</i><div><small>LinkedIn</small><span>linkedin.com/in/sreevatsan8</span></div></a>
+    <div class="card">
+      <h3>What I work on</h3>
+      <ul class="pills hl">
+        <li>CI/CD automation</li><li>Cloud infrastructure</li><li>Application deployment</li><li>Server management</li><li>DNS mapping</li><li>SSL certificate management</li><li>Frappe / ERPNext configuration</li>
+      </ul>
     </div>
   </div>
-</div></section>
+</section>
 
-<footer><div class="wrap foot"><span>Sreevatsan V, Bengaluru</span><span>© 2026</span></div></footer>
+<section class="s" id="skills">
+  <div class="wrap">
+    <h2>Technical skills</h2>
+    <p class="lead">The tools I use to build, ship and run software.</p>
+    <div class="grid">
+      <article class="card"><h3>DevOps</h3><ul class="pills"><li>Jenkins</li><li>CI/CD</li><li>Groovy</li><li>Git</li><li>GitHub</li></ul></article>
+      <article class="card"><h3>Cloud</h3><ul class="pills"><li>AWS</li><li>DigitalOcean</li><li>Hetzner</li></ul></article>
+      <article class="card"><h3>Infrastructure</h3><ul class="pills"><li>Linux</li><li>Server Management</li><li>DNS</li><li>SSL</li></ul></article>
+      <article class="card"><h3>Build &amp; Security</h3><ul class="pills"><li>Maven</li><li>Docker</li><li>Trivy</li><li>Kubernetes</li><li>SonarQube</li></ul></article>
+      <article class="card"><h3>Platforms</h3><ul class="pills"><li>Frappe</li><li>ERPNext</li></ul></article>
+    </div>
+  </div>
+</section>
 
-<script>
-(function(){
-  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  // pipeline stages light up once on load
-  var st=document.querySelectorAll('.stage'),status=document.getElementById('status');
-  st.forEach(function(s,i){setTimeout(function(){s.classList.add('on');if(i===st.length-1)status.textContent='passed, ready to deploy'},reduce?0:500+i*650)});
-  // rotating role
-  var roles=['DevOps Engineer','CI/CD and Linux builder','Jenkins pipeline builder'],ri=0,ci=roles[0].length,del=true,el=document.getElementById('typed');
-  if(!reduce)(function tick(){var w=roles[ri];el.textContent=w.slice(0,ci);
-    if(del){ci--;if(ci<0){del=false;ri=(ri+1)%roles.length;ci=0}}else{ci++;if(ci>roles[ri].length){del=true;ci=roles[ri].length;return setTimeout(tick,1800)}}
-    setTimeout(tick,del?35:70)})();
-  // scroll progress and reveal
-  var bar=document.getElementById('progress');
-  addEventListener('scroll',function(){var h=document.documentElement;bar.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
-  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
-  document.querySelectorAll('.reveal').forEach(function(n){io.observe(n)});
-  // soft glow follows pointer in hero
-  var hero=document.querySelector('.hero');
-  hero.addEventListener('pointermove',function(e){var r=hero.getBoundingClientRect();hero.style.setProperty('--mx',(e.clientX-r.left)+'px');hero.style.setProperty('--my',(e.clientY-r.top)+'px')});
-})();
-</script>
+<section class="s alt" id="experience">
+  <div class="wrap">
+    <h2>Experience</h2>
+    <p class="lead">Hands-on release and infrastructure work in a paid internship.</p>
+    <article class="card xp">
+      <div class="xp-h">
+        <div><h3>DevOps Intern</h3><p>Data for Decision Technology</p></div>
+        <span class="badge">4 months</span>
+      </div>
+      <ul>
+        <li>Developed Jenkins pipelines for CI/CD automation.</li>
+        <li>Automated APK builds for Development, Staging and Demo environments.</li>
+        <li>Released applications to the Google Play Store and Apple App Store.</li>
+        <li>Deployed and monitored applications on cloud servers.</li>
+        <li>Handled DNS mapping and SSL certificate renewal.</li>
+        <li>Created and configured Frappe and ERPNext sites.</li>
+      </ul>
+    </article>
+  </div>
+</section>
+
+<section class="s" id="projects">
+  <div class="wrap">
+    <h2>Projects</h2>
+    <p class="lead">A pipeline that takes code from commit to a running cluster.</p>
+    <article class="card proj">
+      <h3>Boardgame CI/CD Automation</h3>
+      <ol class="flow" aria-label="Pipeline workflow">
+        <li><span>GitHub</span></li><li><span>Jenkins</span></li><li><span>Maven</span></li><li><span>Trivy</span></li><li><span>Docker</span></li><li><span>Kubernetes</span></li>
+      </ol>
+      <p>An end-to-end CI/CD pipeline for a boardgame application. Every push to GitHub triggers a Jenkins pipeline that builds the project with Maven, scans it with Trivy, packages a Docker image and deploys it to Kubernetes.</p>
+      <ul class="pills"><li>GitHub</li><li>Jenkins</li><li>Maven</li><li>Trivy</li><li>Docker</li><li>Kubernetes</li></ul>
+      <a class="btn" href="https://github.com/Sreevatsan08" rel="noopener" target="_blank">View on GitHub</a>
+    </article>
+  </div>
+</section>
+
+<section class="s alt" id="education">
+  <div class="wrap">
+    <h2>Education</h2>
+    <p class="lead" style="margin-bottom:1.5rem">Where I built the engineering foundation.</p>
+    <article class="card edu">
+      <div><h3>B.Tech Computer Science and Business Systems</h3><p>Sri Sairam Engineering College, Chennai</p></div>
+      <span class="badge">CGPA: 8+ | 2026</span>
+    </article>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <h2>Let’s build something reliable together.</h2>
+    <a class="mail" href="mailto:Sreevatsan943@gmail.com">Sreevatsan943@gmail.com</a>
+    <div class="cta">
+      <a class="btn" href="https://linkedin.com/in/sreevatsan8" rel="noopener" target="_blank">LinkedIn</a>
+      <a class="btn" href="https://github.com/Sreevatsan08" rel="noopener" target="_blank">GitHub</a>
+    </div>
+  </div>
+</section>
+</main>
+<footer><div class="wrap">© 2026 Sreevatsan V. Enthusiastic DevOps &amp; Cloud Engineer, Bengaluru.</div></footer>
+
+<script src="script.js" defer></script>
 </body>
 </html>
